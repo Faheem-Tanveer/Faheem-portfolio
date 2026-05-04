@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faheem | CS Engineer & Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ░░ GLOBAL BACKGROUND ░░ -->
+  <canvas id="bgCanvas"></canvas>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+  <div class="grain"></div>
+
+  <!-- ░░ CURSOR ░░ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ░░ NAV ░░ -->
+  <nav id="navbar">
+    <div class="nav-logo">F<span class="accent">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#experience">exp</a></li>
+      <li><a href="#hobbies">vibes</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class='bx bx-moon'></i>
+    </button>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ░░ HERO ░░ -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-pre"><span class="blink">▶</span> initializing portfolio.exe</p>
+      <h1 class="hero-name">Faheem<br/><span class="hero-surname">Mir</span></h1>
+      <p class="hero-tagline">
+        <span class="typed-text" id="typedText"></span><span class="cursor-blink">|</span>
+      </p>
+      <div class="hero-cta-row">
+        <a href="#projects" class="btn-primary">View Work</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-scroll-hint">
+        <span>scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+    <div class="hero-badge b1"><i class='bx bxl-docker'></i> Docker</div>
+    <div class="hero-badge b2"><i class='bx bxl-kubernetes'></i> K8s</div>
+    <div class="hero-badge b3"><i class='bx bxs-network-chart'></i> Networking</div>
+    <div class="hero-badge b4"><i class='bx bxl-nodejs'></i> Node.js</div>
+  </section>
+
+  <!-- ░░ ABOUT ░░ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-avatar-wrap reveal">
+          <div class="avatar-frame">
+            <!--
+              Put photo1.png, photo2.jpeg, photo3.jpeg
+              in the same folder as index.html
+            -->
+            <img src="photo1.png"  class="avatar active" alt="Faheem">
+            <img src="photo2.jpeg" class="avatar"        alt="Faheem">
+            <img src="photo3.jpeg" class="avatar"        alt="Faheem">
+          </div>
+          <div class="about-status">
+            <span class="status-dot"></span>
+            Open to internships · Summer '26
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <div class="section-label">// about_me</div>
+          <h2 class="section-heading">Building things<br/><em>that actually work.</em></h2>
+          <p>
+            Hey! I'm a third-year CS student at PES University, Bangalore, specialising in
+            <span class="highlight">Cybersecurity & Connected Systems</span>. I spend most of my
+            time breaking distributed systems to understand why they work, and occasionally
+            building ones that actually do.
+          </p>
+          <p>
+            I'm drawn to the intersection of <span class="highlight">systems thinking</span> and
+            real-world engineering — from consensus protocols and container orchestration to
+            cryptography and network security. I like things that are precise, resilient, and
+            a little bit clever.
+          </p>
+          <p class="about-fun-fact">
+            <i class='bx bx-bulb'></i> Fun fact: I once debugged a RAFT consensus election loop
+            at 2am and it felt like solving a puzzle box blindfolded.
+          </p>
+          <div class="about-chips">
+            <span>🏔️ Kashmir-born</span>
+            <span>☁️ Cloud Enthusiast</span>
+            <span>🔐 Security Nerd</span>
+            <span>🌿 Nature Lover</span>
+            <span>✈️ Explorer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ PROJECTS ░░ -->
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">// projects</div>
+        <h2 class="section-heading">Things I've <em>shipped.</em></h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card reveal" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-tag">Distributed Systems</div>
+          <h3>Mini-RAFT Collaborative Board</h3>
+          <p>A real-time distributed drawing board built on a custom RAFT consensus protocol.
+          Multiple nodes elect a leader, replicate drawing state, and stay consistent even
+          when nodes fail.</p>
+          <div class="tech-stack">
+            <span>Node.js</span><span>Docker</span><span>WebSockets</span><span>RAFT</span>
+          </div>
+          <div class="card-links">
+            <a href="#" class="card-link"><i class='bx bxl-github'></i> Code</a>
+            <a href="#" class="card-link accent-link"><i class='bx bx-link-external'></i> Demo</a>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-tag">Security</div>
+          <h3>Multimodal Deepfake Detector</h3>
+          <p>Deep learning system combining MobileNetV2 (video) and CNN (audio) encoders to
+          detect deepfakes in the FakeAVCeleb v1.2 dataset. Includes Grad-CAM explainability
+          visualisations.</p>
+          <div class="tech-stack">
+            <span>PyTorch</span><span>MobileNetV2</span><span>Grad-CAM</span><span>Python</span>
+          </div>
+          <div class="card-links">
+            <a href="#" class="card-link"><i class='bx bxl-github'></i> Code</a>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-tag">Cloud / DevOps</div>
+          <h3>K8s Microservices Pipeline</h3>
+          <p>CI/CD pipeline deploying containerised microservices to a Kubernetes cluster
+          via Jenkins, with rolling updates, health checks, and horizontal pod autoscaling.</p>
+          <div class="tech-stack">
+            <span>Kubernetes</span><span>Jenkins</span><span>Docker</span><span>YAML</span>
+          </div>
+          <div class="card-links">
+            <a href="#" class="card-link"><i class='bx bxl-github'></i> Code</a>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-tag">Blockchain</div>
+          <h3>Applied Cryptography Suite</h3>
+          <p>Implementation of core cryptographic primitives and blockchain concepts —
+          including hash chains, digital signatures, and a lightweight PoW simulation —
+          built from first principles.</p>
+          <div class="tech-stack">
+            <span>Python</span><span>Cryptography</span><span>Blockchain</span>
+          </div>
+          <div class="card-links">
+            <a href="#" class="card-link"><i class='bx bxl-github'></i> Code</a>
+          </div>
+        </div>
+
+        <div class="project-card reveal project-card-wide" data-tilt>
+          <div class="card-glow"></div>
+          <div class="card-tag">Full-Stack</div>
+          <h3>Shoob House — Frontend Internship</h3>
+          <p>Contributed to production frontend features for a Bangalore-based startup. Built
+          responsive UI components, integrated REST APIs, and shipped multiple product
+          iterations end-to-end.</p>
+          <div class="tech-stack">
+            <span>React</span><span>REST APIs</span><span>CSS</span><span>Git</span>
+          </div>
+          <div class="card-links">
+            <a href="#" class="card-link accent-link"><i class='bx bx-link-external'></i> Visit</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ SKILLS ░░ -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">// skills</div>
+        <h2 class="section-heading">My <em>toolkit.</em></h2>
+      </div>
+      <div class="skills-wrapper">
+        <div class="skills-bars reveal">
+          <div class="skill-item">
+            <div class="skill-meta"><span>Cloud & DevOps</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span>Network Security</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span>Python / Node.js</span><span class="skill-pct">82%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span>Distributed Systems</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span>Applied Cryptography</span><span class="skill-pct">70%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-meta"><span>Machine Learning</span><span class="skill-pct">68%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="68"></div></div>
+          </div>
+        </div>
+        <div class="skills-icons reveal">
+          <div class="skill-icon-grid">
+            <div class="sicon"><i class='bx bxl-docker'></i><span>Docker</span></div>
+            <div class="sicon"><i class='bx bx-server'></i><span>K8s</span></div>
+            <div class="sicon"><i class='bx bxl-python'></i><span>Python</span></div>
+            <div class="sicon"><i class='bx bxl-nodejs'></i><span>Node.js</span></div>
+            <div class="sicon"><i class='bx bxl-react'></i><span>React</span></div>
+            <div class="sicon"><i class='bx bxl-tux'></i><span>Linux</span></div>
+            <div class="sicon"><i class='bx bxl-git'></i><span>Git</span></div>
+            <div class="sicon"><i class='bx bxl-aws'></i><span>AWS</span></div>
+            <div class="sicon"><i class='bx bx-link-alt'></i><span>Blockchain</span></div>
+            <div class="sicon"><i class='bx bxs-network-chart'></i><span>Networks</span></div>
+            <div class="sicon"><i class='bx bx-brain'></i><span>PyTorch</span></div>
+            <div class="sicon"><i class='bx bx-cog'></i><span>Jenkins</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ EXPERIENCE ░░ -->
+  <section id="experience" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">// experience</div>
+        <h2 class="section-heading">The <em>journey.</em></h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Summer 2026 · Upcoming</span>
+            <h3>Software Engineering Intern</h3>
+            <p class="timeline-org"></p>
+            <p>Incoming summer internship — working on real-world software engineering
+            challenges. Currently in the interview pipeline.</p>
+            <div class="timeline-tags"><span>Internship</span><span>Incoming</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2024 · Bangalore</span>
+            <h3>Frontend Intern</h3>
+            <p class="timeline-org">Shoob House</p>
+            <p>Developed and shipped production UI features. Worked end-to-end from design
+            to deployment, integrated APIs, and collaborated across a fast-moving startup team.</p>
+            <div class="timeline-tags"><span>React</span><span>APIs</span><span>Startup</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023 – 2027 · Ongoing</span>
+            <h3>B.E. Computer Science Engineering</h3>
+            <p class="timeline-org">PES University, Bangalore</p>
+            <p>Specialising in Cybersecurity & Connected Systems. Coursework spans cloud
+            computing, applied cryptography, network security, blockchain, and mobile
+            autonomous robotics.</p>
+            <div class="timeline-tags"><span>Cybersecurity</span><span>Cloud</span><span>Robotics</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Ongoing · Self-Driven</span>
+            <h3>Independent Builder</h3>
+            <p class="timeline-org">Side Projects & Research</p>
+            <p>Building distributed systems, deepfake detection models, cryptographic tools,
+            and cloud pipelines — mostly because the problems are interesting and the
+            debugging is humbling.</p>
+            <div class="timeline-tags"><span>Research</span><span>Open Source</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ HOBBIES / VIBES ░░ -->
+  <section id="hobbies" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">// when_not_coding</div>
+        <h2 class="section-heading">Life beyond <em>the terminal.</em></h2>
+      </div>
+
+      <div class="hobbies-grid">
+
+        <!--
+          ┌─────────────────────────────────────────────────────┐
+          │  IMAGE SETUP — do this once, then it just works:    │
+          │                                                     │
+          │  Create a folder called "images" next to index.html │
+          │  Put these files inside:                            │
+          │    • images/nature.jpeg   (mountains / Kashmir)     │
+          │    • images/travel.jpeg   (travel / places)         │
+          │    • images/geo.jpeg      (map / globe / news)      │
+          │                                                     │
+          │  "Building" card uses a CSS gradient — no image     │
+          │  needed, but you can add images/build.jpeg if you   │
+          │  want (just uncomment the style attribute).         │
+          └─────────────────────────────────────────────────────┘
+        -->
+
+        <div class="hobby-card hc-nature reveal">
+          <div class="card-bg" style="background-image: url('images/nature.jpeg')"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="hobby-emoji">🏔️</span>
+            <h3>Nature & Mountains</h3>
+            <p>Born in Lalbazar, Srinagar. Kashmir didn't just give me a hometown — it gave
+            me a lifelong obsession with mountains, rivers, and the kind of silence you only
+            find in the Himalayas.</p>
+            <div class="hobby-tag">Kashmir · Dal Lake · Pine Forests</div>
+          </div>
+        </div>
+
+        <div class="hobby-card hc-travel reveal">
+          <div class="card-bg" style="background-image: url('images/travel.jpeg')"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="hobby-emoji">✈️</span>
+            <h3>Travel & Exploration</h3>
+            <p>I collect experiences the way others collect stamps. Every new place rewires
+            how I think — about people, systems, and what actually matters. Bangalore taught
+            me hustle. Kashmir keeps me grounded.</p>
+            <div class="hobby-tag">27 States Goal · Local Food Always</div>
+          </div>
+        </div>
+
+        <div class="hobby-card hc-geo reveal">
+          <div class="card-bg" style="background-image: url('images/geo.jpeg')"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="hobby-emoji">🌍</span>
+            <h3>Geopolitics & Media</h3>
+            <p>I read foreign policy briefings the way some people read sports scores.
+            Especially interested in Middle Eastern affairs, power dynamics, and how media
+            narratives are constructed — and who benefits.</p>
+            <div class="hobby-tag">IR · Media Analysis · History</div>
+          </div>
+        </div>
+
+        <div class="hobby-card hc-build reveal">
+          <!-- Pure CSS gradient — no image file needed -->
+          <div class="card-bg"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <span class="hobby-emoji">🛠️</span>
+            <h3>Building for Fun</h3>
+            <p>Side projects that have no business case. Tools I build because the problem
+            bugs me. The occasional 2am debugging session that feels weirdly satisfying when
+            it finally clicks.</p>
+            <div class="hobby-tag">CLI Tools · Mini Experiments</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Terminal widget -->
+      <div class="terminal-widget reveal">
+        <div class="terminal-header">
+          <span class="t-dot t-red"></span>
+          <span class="t-dot t-yellow"></span>
+          <span class="t-dot t-green"></span>
+          <span class="t-title">faheem@portfolio ~</span>
+        </div>
+        <div class="terminal-body">
+          <p class="t-prompt">$ <span class="t-cmd">get_fun_facts --random</span></p>
+          <p class="t-output" id="termOutput">Click the button to load a random fact...</p>
+          <p class="t-prompt"><button class="t-btn" id="factBtn">▶ run</button></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ░░ CONTACT ░░ -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="contact-wrapper reveal">
+        <div class="section-label">// contact</div>
+        <h2 class="section-heading">Let's <em>talk.</em></h2>
+        <p class="contact-sub">Whether it's an internship opportunity, a collab, or just
+        something cool you found on the internet — my inbox is open.</p>
+        <div class="contact-links">
+          <a href="mailto:faheemmir83@gmail.com" class="contact-card">
+            <i class='bx bx-envelope'></i>
+            <span>faheemmir83@gmail.com</span>
+          </a>
+          <a href="https://www.linkedin.com/in/faheem-tanveer-691ab11b6/" target="_blank" class="contact-card">
+            <i class='bx bxl-linkedin'></i>
+            <span>linkedin.com/in/faheem-tanveer</span>
+          </a>
+          <a href="https://github.com/Faheem-Tanveer/" target="_blank" class="contact-card">
+            <i class='bx bxl-github'></i>
+            <span>github.com/Faheem-Tanveer</span>
+          </a>
+        </div>
+        <a href="resume_.pdf" download class="btn-primary btn-large">
+          <i class='bx bx-download'></i> Download Resume
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer>
+    <p>Built with <span class="accent">♥</span> and too much caffeine · Faheem Mir © 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
